@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18392d">
+<title>سرگذشت دفتر من | بازی فلش‌کارت</title>
+<style>
+:root{
+ --forest:#18392d;--forest2:#244c3b;--leaf:#537b52;--gold:#d8b45b;--gold2:#f0d98f;
+ --paper:#f6edda;--paper2:#fff9ed;--ink:#2c3026;--muted:#77745f;--line:#d8cba9;
+ --red:#b65c4c;--green:#4c7953;--shadow:0 18px 45px #0a211b35;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#37614a 0,#1b3d30 40%,#10291f 100%);color:var(--paper);font-family:Tahoma,"Vazirmatn",Arial,sans-serif;min-height:100vh}
+button,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,.card:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.app{max-width:1180px;margin:auto;padding:20px 16px 38px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:44px;height:44px;border:1px solid #d8b45b88;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#2c5742,#132f24);font-size:23px;box-shadow:inset 0 1px #ffffff20}
+.brand h1{font-size:clamp(17px,3vw,25px);margin:0;font-weight:800;letter-spacing:-.4px}
+.brand small{display:block;color:#c9d4c2;font-size:12px;margin-top:4px}
+.top-actions{display:flex;gap:8px}
+.btn{border:1px solid #ffffff2a;border-radius:12px;padding:10px 14px;background:#ffffff0b;color:var(--paper);transition:.18s transform,.18s background,.18s border}
+.btn:hover{background:#ffffff18;transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(135deg,#e4c66f,#bd9540);color:#2b2c1d;border-color:#f5dc93;font-weight:800}
+.btn.soft{border-color:#cdbb8b55;color:#f1dfae}
+.btn.small{padding:8px 11px;font-size:13px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:linear-gradient(155deg,#234837,#18382b);border:1px solid #d8b45b38;border-radius:20px;box-shadow:0 12px 30px #071a1430}
+.sidebar{padding:18px;position:sticky;top:14px}
+.sidebar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.sidebar h2{font-size:15px;margin:0;color:#f1dfae}
+.drawer-close{display:none}
+.field-label{display:block;font-size:12px;color:#c8d4c4;margin:13px 0 7px}
+select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid #ffffff24;background:#112c21;color:#f5eddc}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.stat{border:1px solid #ffffff17;background:#ffffff08;border-radius:12px;padding:10px 6px;text-align:center}
+.stat strong{display:block;font-size:20px;color:var(--gold2)}
+.stat span{font-size:10px;color:#c9d4c2}
+.quest{margin-top:14px;padding:13px;border-radius:14px;background:#102b20;border:1px solid #d8b45b32}
+.quest-title{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#f0d98f;margin-bottom:10px}
+.quest-track{height:8px;background:#ffffff17;border-radius:20px;overflow:hidden}
+.quest-fill{height:100%;width:0;background:linear-gradient(90deg,#a8bf7b,#e8c86d);border-radius:20px;transition:width .3s}
+.milestones{display:flex;justify-content:space-between;margin-top:9px;color:#aebead;font-size:10px}
+.milestones span.done{color:#f0d98f}
+.sidebar-buttons{display:grid;gap:8px;margin-top:16px}
+.sidebar-buttons .btn{width:100%}
+.main{min-width:0}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 2px 15px}
+.welcome h2{font-size:clamp(19px,3.5vw,27px);margin:0 0 6px}
+.welcome p{margin:0;color:#c9d4c2;font-size:13px;line-height:1.8}
+.badge{white-space:nowrap;border:1px solid #d8b45b65;color:#f0d98f;padding:8px 11px;border-radius:30px;font-size:12px;background:#d8b45b0d}
+.progress-wrap{margin-bottom:13px}
+.progress-info{display:flex;justify-content:space-between;font-size:12px;color:#d4decf;margin-bottom:8px}
+.progress-track{height:7px;background:#ffffff15;border-radius:20px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#8da96a,#e4c66f);transition:width .25s}
+.card-stage{perspective:1300px;position:relative}
+.card{position:relative;width:100%;min-height:385px;cursor:pointer;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.7,.2,1);border-radius:23px;box-shadow:var(--shadow);border:1px solid #e6d3a4;outline:none}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:radial-gradient(circle at 85% 0%,#fffdf4,#f6edda 50%,#eee1c3);color:var(--ink);display:flex;flex-direction:column;padding:clamp(20px,4vw,34px)}
+.face:before{content:"";position:absolute;inset:10px;border:1px solid #c9b57d80;border-radius:15px;pointer-events:none}
+.face:after{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;background-image:repeating-linear-gradient(0deg,transparent 0 4px,#c3ad7a 5px,transparent 6px);mix-blend-mode:multiply}
+.back{transform:rotateY(180deg);background:radial-gradient(circle at 15% 0%,#fffdf4,#f6edda 55%,#e8d8b3)}
+.face-content{position:relative;z-index:1;display:flex;flex-direction:column;flex:1}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topic-tag{font-size:12px;color:#5a6b45;background:#dce4c7;padding:7px 11px;border-radius:30px;border:1px solid #c4d1a7}
+.card-type{font-size:11px;color:#9b7a36}
+.bookmark{border:1px solid #d6c69d;background:#fff8e9;color:#9a792e;border-radius:11px;width:38px;height:38px;font-size:20px;display:grid;place-items:center;flex-shrink:0}
+.bookmark.active{background:#e8c86d;color:#42361d;border-color:#c49b43}
+.question-area{flex:1;display:grid;place-items:center;text-align:center;padding:22px 4px}
+.question-area h3{font-size:clamp(22px,4.2vw,34px);line-height:1.9;margin:0;max-width:650px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#857b61;font-size:12px}
+.flip-hint{display:flex;align-items:center;gap:7px}
+.answer-title{font-size:13px;color:#9a792e;font-weight:bold;margin:22px 0 8px}
+.answer-text{font-size:clamp(18px,3vw,24px);line-height:2;font-weight:700;margin:0}
+.explanation{font-size:14px;line-height:2;color:#655d4b;margin:14px 0 0}
+.keypoint{margin-top:auto;padding:12px 14px;border-right:4px solid #b89a4c;background:#efe2be;border-radius:9px;color:#554729;font-size:13px;line-height:1.9}
+.keypoint strong{color:#8a6929}
+.card-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin:15px 0}
+.nav-btn{width:50px;height:48px;border-radius:14px;border:1px solid #d8b45b60;background:#214533;color:#f2dfaa;font-size:22px;box-shadow:0 5px 0 #10291f;transition:.15s}
+.nav-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #10291f}
+.nav-btn.primary{width:auto;min-width:145px;font-size:14px;background:linear-gradient(135deg,#e4c66f,#c29a47);color:#2b2c1d;border-color:#f3dc9b;font-weight:800}
+.answer-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.status-btn{padding:13px;border-radius:13px;border:1px solid #ffffff2b;background:#ffffff0a;color:#e8eee1;font-weight:bold;transition:.15s}
+.status-btn.known{border-color:#8fbd8b66;background:#4d7b4d2b}
+.status-btn.unknown{border-color:#d58d7866;background:#a94e3d25}
+.status-btn.selected{box-shadow:0 0 0 2px var(--gold);background:#d8b45b1a}
+.status-btn span{display:block;font-size:11px;font-weight:normal;opacity:.75;margin-top:4px}
+.footer-note{text-align:center;color:#aab9a8;font-size:11px;line-height:1.8}
+.mobile-filter{display:none}
+.overlay{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#f4e4b7;color:#2d3327;padding:11px 17px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:fixed;top:0;bottom:0;right:0;width:min(310px,88vw);z-index:30;border-radius:0 0 0 22px;transform:translateX(110%);transition:transform .28s;overflow:auto}.sidebar.open{transform:translateX(0)}.drawer-close{display:block}.overlay.show{display:block;position:fixed;inset:0;background:#06170fc4;z-index:25}.mobile-filter{display:inline-flex}.welcome{margin-top:4px}}
+@media(max-width:520px){.app{padding:14px 11px 28px}.topbar{margin-bottom:15px}.brand-mark{width:38px;height:38px}.brand small{font-size:10px}.top-actions .btn{padding:8px 10px;font-size:12px}.welcome{align-items:flex-start}.welcome p{font-size:12px}.badge{font-size:10px;padding:7px 9px}.card{min-height:410px}.face{padding:21px}.question-area{padding:18px 0}.card-controls{gap:7px}.nav-btn{width:44px;height:45px}.nav-btn.primary{min-width:125px}.answer-actions{gap:8px}.status-btn{padding:11px 8px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="brand-mark" aria-hidden="true">✦</div><div><h1>سرگذشت دفتر من</h1><small>بازی فلش‌کارت علوم ششم · درس ۲</small></div></div>
+ <div class="top-actions"><button class="btn small mobile-filter" id="openDrawer" aria-label="باز کردن فیلترها">☷ فیلترها</button><button class="btn small soft" id="shuffleBtn">⤨ بر زدن</button></div>
+</header>
+<div class="overlay" id="overlay"></div>
+<div class="layout">
+<aside class="sidebar panel" id="sidebar" aria-label="فیلترها و پیشرفت">
+ <div class="sidebar-head"><h2>نقشه‌ی یادگیری</h2><button class="btn small drawer-close" id="closeDrawer" aria-label="بستن">✕</button></div>
+ <label class="field-label" for="topicFilter">موضوع کارت‌ها</label>
+ <select id="topicFilter"><option value="all">همه‌ی موضوع‌ها</option></select>
+ <label class="field-label" for="statusFilter">وضعیت یادگیری</label>
+ <select id="statusFilter">
+  <option value="all">همه‌ی کارت‌ها</option><option value="unknown">هنوز یاد نگرفته‌ام</option><option value="known">بلدم</option><option value="bookmarked">نشان‌شده‌ها</option><option value="unrated">بدون وضعیت</option>
+ </select>
+ <div class="stats">
+  <div class="stat"><strong id="knownCount">۰</strong><span>بلدم</span></div>
+  <div class="stat"><strong id="unknownCount">۰</strong><span>مرور دوباره</span></div>
+  <div class="stat"><strong id="bookmarkCount">۰</strong><span>نشان‌شده</span></div>
+ </div>
+ <div class="quest">
+  <div class="quest-title"><span>مسیر دانش‌آموز پژوهشگر</span><span id="percent">۰٪</span></div>
+  <div class="quest-track"><div class="quest-fill" id="questFill"></div></div>
+  <div class="milestones"><span id="mile1">🌱 آغاز</span><span id="mile2">🧭 کاوش</span><span id="mile3">🏆 استاد</span></div>
+ </div>
+ <div class="sidebar-buttons">
+  <button class="btn gold" id="resetBtn">↺ شروع دوباره‌ی پیشرفت</button>
+  <button class="btn" id="allBtn">نمایش همه‌ی کارت‌ها</button>
+ </div>
+</aside>
+<main class="main">
+ <section class="welcome">
+  <div><h2>آماده‌ی یک ماجراجویی علمی؟</h2><p>کارت را برگردان، پاسخ را یاد بگیر و مسیرت را روشن کن.</p></div>
+  <div class="badge" id="deckBadge">کارت ۱ از ۲۰</div>
+ </section>
+ <div class="progress-wrap" aria-label="پیشرفت دسته‌ی فعلی">
+  <div class="progress-info"><span>پیشرفت این دسته</span><span id="deckProgressText">۰٪</span></div>
+  <div class="progress-track"><div class="progress-bar" id="deckProgress"></div></div>
+ </div>
+ <div class="card-stage">
+  <article class="card" id="flashcard" tabindex="0" role="button" aria-label="فلش‌کارت؛ برای دیدن پاسخ کلیک کنید">
+   <section class="face front">
+    <div class="face-content">
+     <div class="card-top"><span class="topic-tag" id="frontTopic">مواد و اطلاعات</span><span class="card-type" id="frontType">پرسش</span><button class="bookmark" id="bookmarkBtn" aria-label="نشان‌کردن کارت" title="نشان‌کردن کارت">☆</button></div>
+     <div class="question-area"><h3 id="question">پرسش کارت</h3></div>
+     <div class="card-bottom"><span id="frontPage">صفحه‌ی ۸</span><span class="flip-hint">برای دیدن پاسخ <b>↻</b></span></div>
+    </div>
+   </section>
+   <section class="face back">
+    <div class="face-content">
+     <div class="card-top"><span class="topic-tag" id="backTopic">پاسخ</span><span class="card-type">پاسخ و نکته</span></div>
+     <div class="answer-title">پاسخ</div><p class="answer-text" id="answer"></p><p class="explanation" id="explanation"></p>
+     <div class="keypoint"><strong>نکته‌ی کلیدی:</strong> <span id="keyPoint"></span></div>
+     <div class="card-bottom" style="margin-top:15px"><span id="backPage"></span><span class="flip-hint">برای برگشت <b>↻</b></span></div>
+    </div>
+   </section>
+  </article>
+ </div>
+ <div class="card-controls">
+  <button class="nav-btn" id="prevBtn" aria-label="کارت قبلی">→</button>
+  <button class="nav-btn primary" id="flipBtn">دیدن پاسخ　↻</button>
+  <button class="nav-btn" id="nextBtn" aria-label="کارت بعدی">←</button>
+ </div>
+ <div class="answer-actions">
+  <button class="status-btn known" id="knownBtn">✓ بلدم <span>این کارت را یاد گرفتم</span></button>
+  <button class="status-btn unknown" id="unknownBtn">↻ مرور دوباره <span>بعداً دوباره می‌خوانم</span></button>
+ </div>
+ <p class="footer-note">میان‌برها: ← و → برای جابه‌جایی · فاصله برای برگرداندن کارت · K برای «بلدم» · U برای مرور</p>
+</main>
+</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const cards = [
+{id:"c01",topic:"روش‌های ثبت اطلاعات",type:"دانش",question:"نیاکان ما در گذشته آثار و اطلاعات خود را روی چه چیزهایی ثبت می‌کردند؟",answer:"روی سنگ، چوب، چرم و دیوار غارها نقاشی یا نوشته ثبت می‌کردند.",explanation:"این روش‌ها از راه‌های قدیمی ثبت و نگهداری اطلاعات بودند.",keyPoint:"سنگ، چوب، چرم و دیوار غار از سطح‌های قدیمی ثبت اطلاعات‌اند.",page:8},
+{id:"c02",topic:"روش‌های ثبت اطلاعات",type:"مفهوم",question:"چرا روش‌های قدیمی ثبت اطلاعات دیگر کافی نبودند؟",answer:"با افزایش جمعیت، اطلاعات علمی و آثار فرهنگی و اجتماعی زیادی تولید شد.",explanation:"برای ثبت و ذخیره‌ی این حجم از اطلاعات، انسان به روش‌های جدید نیاز پیدا کرد.",keyPoint:"افزایش اطلاعات، نیاز به روش‌های تازه‌ی ذخیره‌سازی را بیشتر کرد.",page:8},
+{id:"c03",topic:"مواد طبیعی و مصنوعی",type:"تعریف",question:"مواد طبیعی چه موادی هستند؟",answer:"موادی که در طبیعت یافت می‌شوند و انسان آن‌ها را بدون تغییر زیاد به کار می‌برد.",explanation:"در درس، سنگ، پشم، پوست و چوب نمونه‌هایی از مواد طبیعی معرفی شده‌اند.",keyPoint:"مواد طبیعی در طبیعت یافت می‌شوند.",page:9},
+{id:"c04",topic:"مواد طبیعی و مصنوعی",type:"نمونه",question:"کدام گزینه‌ها در درس نمونه‌ی مواد طبیعی هستند؟",answer:"ماسه، پنبه، سنگ آهن و نفت خام.",explanation:"تصویرهای صفحه‌ی ۹ این مواد را به‌عنوان نمونه‌هایی از مواد طبیعی نشان می‌دهند.",keyPoint:"ماسه، پنبه، سنگ آهن و نفت خام طبیعی‌اند.",page:9},
+{id:"c05",topic:"مواد طبیعی و مصنوعی",type:"تعریف",question:"مواد مصنوعی چگونه به دست می‌آیند؟",answer:"انسان آن‌ها را از مواد موجود در طبیعت می‌سازد.",explanation:"بسیاری از مواد و وسایل امروزی به همان شکل در طبیعت یافت نمی‌شوند.",keyPoint:"مواد مصنوعی ساخته‌ی انسان از مواد موجود در طبیعت‌اند.",page:9},
+{id:"c06",topic:"کاغذ",type:"مفهوم",question:"کاغذ در این درس طبیعی معرفی شده یا مصنوعی؟",answer:"کاغذ ماده‌ای مصنوعی است.",explanation:"کاغذ را از مواد موجود در طبیعت، مانند چوب، می‌سازند؛ خود کاغذ به‌طور طبیعی یافت نمی‌شود.",keyPoint:"کاغذ مصنوعی است و از مواد طبیعی ساخته می‌شود.",page:10},
+{id:"c07",topic:"کاغذ",type:"دانش",question:"ماده‌ی اصلی و خام برای ساخت کاغذ چیست؟",answer:"چوب.",explanation:"درس می‌گوید کاغذ را می‌توان از نیشکر، پنبه و مواد دیگر نیز تهیه کرد.",keyPoint:"ماده‌ی اصلی کاغذ چوب است؛ نیشکر و پنبه هم می‌توانند به کار روند.",page:10},
+{id:"c08",topic:"کاغذ",type:"تاریخ",question:"طبق نکته‌ی تاریخی درس، مسلمانان حدود چه زمانی به دانش ساخت کاغذ دست یافتند؟",answer:"حدود ۷۰۰ سال پس از میلاد مسیح، در سمرقند.",explanation:"در متن، سمرقند به‌عنوان یکی از شهرهای ایران قدیم و شهر امروزی ازبکستان معرفی شده است.",keyPoint:"زمان یادشده در کتاب: حدود ۷۰۰ سال پس از میلاد، در سمرقند.",page:10},
+{id:"c09",topic:"از درخت تا کاغذ",type:"ترتیب مراحل",question:"مرحله‌ی نخست تبدیل درخت به کاغذ چیست؟",answer:"بریدن درخت.",explanation:"در نمودار مراحل ساخت کاغذ، بریدن درخت مرحله‌ی ۱ است.",keyPoint:"مرحله‌ی ۱: بریدن درخت.",page:11},
+{id:"c10",topic:"از درخت تا کاغذ",type:"ترتیب مراحل",question:"پس از بریدن درخت، الوار و تنه‌ها چه می‌شوند؟",answer:"به کارخانه حمل می‌شوند.",explanation:"حمل چوب به کارخانه در مرحله‌ی ۲ فرایند آمده است.",keyPoint:"مرحله‌ی ۲: حمل چوب به کارخانه.",page:11},
+{id:"c11",topic:"از درخت تا کاغذ",type:"ترتیب مراحل",question:"پیش از تبدیل تنه به چیپس چوب، چه کاری انجام می‌شود؟",answer:"پوست تنه‌ی درخت را می‌کنند.",explanation:"کندن پوست تنه مرحله‌ی ۳ و تبدیل چوب به تکه‌های ریز مرحله‌ی ۴ است.",keyPoint:"پوست‌کنی پیش از چیپس‌کردن چوب انجام می‌شود.",page:11},
+{id:"c12",topic:"از درخت تا کاغذ",type:"ترتیب مراحل",question:"چیپس چوب در مرحله‌ی بعد چگونه به کاغذ نزدیک‌تر می‌شود؟",answer:"تکه‌های ریز چوب به خمیر تبدیل می‌شوند و رنگ آن را از بین می‌برند.",explanation:"در مرحله‌ی ۵، چیپس چوب به خمیر تبدیل و رنگ آن برداشته می‌شود.",keyPoint:"مرحله‌ی ۵: تهیه‌ی خمیر و از بین بردن رنگ.",page:11},
+{id:"c13",topic:"از درخت تا کاغذ",type:"ترتیب مراحل",question:"آخرین مرحله‌ی نشان‌داده‌شده در تبدیل درخت به کاغذ چیست؟",answer:"خشک کردن خمیر و تهیه‌ی کاغذ.",explanation:"در نمودار کتاب، خشک‌کردن خمیر مرحله‌ی ۶ است.",keyPoint:"مرحله‌ی ۶: خشک‌کردن خمیر و تهیه‌ی کاغذ.",page:11},
+{id:"c14",topic:"رنگ‌بری",type:"آزمایش",question:"در آزمایش ۱ برای رنگ‌بری، چه موادی به ۱۰۰ میلی‌لیتر آب اضافه می‌شوند؟",answer:"۵ یا ۶ دانه بلور پتاسیم پرمنگنات، یک قاشق چای‌خوری سرکه و ۶ یا ۸ میلی‌لیتر آب اکسیژنه.",explanation:"کتاب می‌خواهد مواد را به‌ترتیب اضافه کنید و مشاهدات را یادداشت کنید.",keyPoint:"آزمایش ۱ از آب، پرمنگنات، سرکه و آب اکسیژنه استفاده می‌کند.",page:12},
+{id:"c15",topic:"رنگ‌بری",type:"نتیجه‌ی آزمایش",question:"آیا آب اکسیژنه می‌تواند رنگ همه‌ی مواد را از بین ببرد؟",answer:"خیر؛ آب اکسیژنه نمی‌تواند رنگ همه‌ی مواد را از بین ببرد.",explanation:"این نتیجه در متن پس از آزمایش ۲ بیان شده است.",keyPoint:"آب اکسیژنه رنگ‌بر است، اما رنگ همه‌ی مواد را نمی‌برد.",page:13},
+{id:"c16",topic:"رنگ‌بری",type:"دانش",question:"در درس، چه موادی مانند آب اکسیژنه رنگ‌بر و سفیدکننده معرفی شده‌اند؟",answer:"گاز کلر و آب ژاول (سفیدکننده).",explanation:"کتاب آن‌ها را در کنار آب اکسیژنه به‌عنوان رنگ‌بر و سفیدکننده نام می‌برد.",keyPoint:"گاز کلر و آب ژاول نیز رنگ‌بر و سفیدکننده‌اند.",page:13},
+{id:"c17",topic:"افزودنی‌های کاغذ",type:"کاربرد",question:"طبق جدول درس، چه موادی در تهیه‌ی کاغذ به کار می‌روند؟",answer:"پلاستیک، رنگ، نشاسته، گاز کلر و گچ.",explanation:"جدول صفحه‌ی ۱۴ این مواد را فهرست کرده و از دانش‌آموز می‌خواهد علت استفاده از آن‌ها را بررسی کند.",keyPoint:"مواد جدول: پلاستیک، رنگ، نشاسته، گاز کلر و گچ.",page:14},
+{id:"c18",topic:"حفاظت از جنگل",type:"مفهوم",question:"قطع بیش از حد درختان جنگل چه آسیبی می‌تواند به چرخه‌ی روبه‌رو بزند؟",answer:"به چرخه‌ی زندگی جانداران جنگل آسیب می‌زند.",explanation:"درس درباره‌ی تأثیر قطع درختان بر زندگی جانداران و تخریب جنگل‌ها پرسش مطرح می‌کند.",keyPoint:"قطع بی‌رویه‌ی درختان به جنگل و جانداران آن آسیب می‌رساند.",page:14},
+{id:"c19",topic:"بازیافت کاغذ",type:"ترتیب مراحل",question:"برای بازیافت روزنامه، پس از ریز کردن و خیساندن کاغذ چه می‌کنیم؟",answer:"مخلوط آب و کاغذ را هم می‌زنیم تا خمیر کاغذ به دست آید.",explanation:"طبق فعالیت، خرده‌های روزنامه را در آب می‌ریزند، پس از ۲ ساعت با همزن مخلوط می‌کنند و سپس خمیر را روی الک صاف می‌کنند.",keyPoint:"ریزکردن، خیساندن و هم‌زدن روزنامه به تهیه‌ی خمیر کمک می‌کند.",page:15},
+{id:"c20",topic:"بازیافت کاغذ",type:"مفهوم",question:"بازیافت کاغذ چگونه به حفظ محیط زیست کمک می‌کند؟",answer:"با استفاده‌ی دوباره از کاغذ، نیاز به تولید کاغذ تازه از چوب و قطع درختان کاهش می‌یابد.",explanation:"درس بر کاهش قطع بی‌رویه‌ی درختان و مراقبت از جنگل‌ها تأکید دارد.",keyPoint:"بازیافت کاغذ می‌تواند مصرف چوب و فشار بر جنگل‌ها را کمتر کند.",page:16}
+];
+const GAME_KEY="flashquest_science6_lesson2_paper_story_v1";
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+let state={known:[],unknown:[],bookmarks:[],index:0,order:cards.map(c=>c.id)};
+try{const saved=JSON.parse(localStorage.getItem(GAME_KEY)||"null");if(saved&&Array.isArray(saved.order)){state={...state,...saved};}}catch(e){}
+const $=id=>document.getElementById(id);
+let filtered=[],current=null,flipped=false;
+const topicFilter=$("topicFilter"),statusFilter=$("statusFilter");
+[...new Set(cards.map(c=>c.topic))].forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;topicFilter.append(o)});
+function save(){try{localStorage.setItem(GAME_KEY,JSON.stringify(state));}catch(e){}}
+function ids(){return state.order.map(id=>cards.find(c=>c.id===id)).filter(Boolean)}
+function getFiltered(){
+ return ids().filter(c=>(topicFilter.value==="all"||c.topic===topicFilter.value)&&(
+ statusFilter.value==="all"||(statusFilter.value==="known"&&state.known.includes(c.id))||
+ (statusFilter.value==="unknown"&&state.unknown.includes(c.id))||
+ (statusFilter.value==="bookmarked"&&state.bookmarks.includes(c.id))||
+ (statusFilter.value==="unrated"&&!state.known.includes(c.id)&&!state.unknown.includes(c.id))));
+}
+function renderStats(){
+ $("knownCount").textContent=fa(state.known.length);$("unknownCount").textContent=fa(state.unknown.length);$("bookmarkCount").textContent=fa(state.bookmarks.length);
+ const p=Math.round(state.known.length/cards.length*100);$("percent").textContent=fa(p)+"٪";$("questFill").style.width=p+"%";
+ $("mile1").classList.toggle("done",p>=25);$("mile2").classList.toggle("done",p>=60);$("mile3").classList.toggle("done",p===100);
+}
+function render(){
+ filtered=getFiltered();
+ if(!filtered.length){$("question").textContent="در این دسته کارتی پیدا نشد";$("answer").textContent="فیلتر دیگری انتخاب کنید."; $("explanation").textContent="";$("keyPoint").textContent="";$("deckBadge").textContent="بدون کارت";$("deckProgress").style.width="0%";$("deckProgressText").textContent="۰٪";$("frontTopic").textContent="—";$("frontPage").textContent="—";current=null;flipped=false;$("flashcard").classList.remove("flipped");renderStats();return;}
+ state.index=Math.max(0,Math.min(state.index,filtered.length-1));current=filtered[state.index];flipped=false;$("flashcard").classList.remove("flipped");
+ $("question").textContent=current.question;$("answer").textContent=current.answer;$("explanation").textContent=current.explanation;$("keyPoint").textContent=current.keyPoint;
+ $("frontTopic").textContent=current.topic;$("backTopic").textContent=current.topic;$("frontType").textContent=current.type;
+ $("frontPage").textContent="صفحه‌ی "+fa(current.page);$("backPage").textContent="ارجاع: صفحه‌ی "+fa(current.page);
+ $("deckBadge").textContent="کارت "+fa(state.index+1)+" از "+fa(filtered.length);
+ const p=Math.round((state.index+1)/filtered.length*100);$("deckProgress").style.width=p+"%";$("deckProgressText").textContent=fa(p)+"٪";
+ const marked=state.bookmarks.includes(current.id);$("bookmarkBtn").textContent=marked?"★":"☆";$("bookmarkBtn").classList.toggle("active",marked);
+ $("knownBtn").classList.toggle("selected",state.known.includes(current.id));$("unknownBtn").classList.toggle("selected",state.unknown.includes(current.id));
+ $("flipBtn").textContent="دیدن پاسخ　↻";renderStats();save();
+}
+function flip(){if(!current)return;flipped=!flipped;$("flashcard").classList.toggle("flipped",flipped);$("flipBtn").textContent=flipped?"دیدن پرسش　↻":"دیدن پاسخ　↻";}
+function move(d){if(!filtered.length)return;state.index=(state.index+d+filtered.length)%filtered.length;render();}
+function mark(which){if(!current)return;const id=current.id;state.known=state.known.filter(x=>x!==id);state.unknown=state.unknown.filter(x=>x!==id);if(which==="known")state.known.push(id);else state.unknown.push(id);render();toast(which==="known"?"آفرین! این کارت را بلدی.":"این کارت برای مرور دوباره نشان شد.");}
+function toggleBookmark(){if(!current)return;const i=state.bookmarks.indexOf(current.id);if(i<0)state.bookmarks.push(current.id);else state.bookmarks.splice(i,1);render();toast(i<0?"کارت به نشان‌شده‌ها اضافه شد.":"نشان کارت برداشته شد.");}
+function shuffle(){const a=state.order.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}state.order=a;state.index=0;render();toast("کارت‌ها به‌صورت تصادفی مرتب شدند.");}
+function reset(){if(confirm("پیشرفت، وضعیت کارت‌ها و نشان‌ها پاک شود و بازی از ابتدا شروع شود؟")){state={known:[],unknown:[],bookmarks:[],index:0,order:cards.map(c=>c.id)};topicFilter.value="all";statusFilter.value="all";save();render();toast("مسیر یادگیری از نو آغاز شد.");}}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2100);}
+$("flashcard").addEventListener("click",e=>{if(e.target.closest("#bookmarkBtn"))return;flip()});
+$("flashcard").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+$("bookmarkBtn").addEventListener("click",e=>{e.stopPropagation();toggleBookmark()});
+$("flipBtn").addEventListener("click",flip);$("prevBtn").addEventListener("click",()=>move(-1));$("nextBtn").addEventListener("click",()=>move(1));
+$("knownBtn").addEventListener("click",()=>mark("known"));$("unknownBtn").addEventListener("click",()=>mark("unknown"));
+$("shuffleBtn").addEventListener("click",shuffle);$("resetBtn").addEventListener("click",reset);
+$("allBtn").addEventListener("click",()=>{topicFilter.value="all";statusFilter.value="all";state.index=0;render();});
+topicFilter.addEventListener("change",()=>{state.index=0;render();closeDrawer()});statusFilter.addEventListener("change",()=>{state.index=0;render();closeDrawer()});
+document.addEventListener("keydown",e=>{if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName))return;if(e.key==="ArrowLeft")move(1);if(e.key==="ArrowRight")move(-1);if(e.key===" "){e.preventDefault();flip()}if(e.key.toLowerCase()==="k")mark("known");if(e.key.toLowerCase()==="u")mark("unknown");if(e.key.toLowerCase()==="b")toggleBookmark();});
+const sidebar=$("sidebar"),overlay=$("overlay");function openDrawer(){sidebar.classList.add("open");overlay.classList.add("show")}function closeDrawer(){sidebar.classList.remove("open");overlay.classList.remove("show")}
+$("openDrawer").addEventListener("click",openDrawer);$("closeDrawer").addEventListener("click",closeDrawer);overlay.addEventListener("click",closeDrawer);
+render();
+</script>
+</body>
+</html>
